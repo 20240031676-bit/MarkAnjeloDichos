@@ -1,62 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pixabay Challenge Viewer</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusCart — student essentials in one cart. School project demonstration only.">
+  <title>CampusCart | Student Essentials in One Cart</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="app">
-        <section class="viewer">
-            <header class="hero">
-                <h1>Pixabay Challenge Viewer</h1>
-                <p>Search Pixabay or choose a challenge to view media.</p>
-            </header>
+  <div class="notice">SCHOOL PROJECT ONLY — This is a demo store. No real orders, payments, or deliveries.</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="CampusCart home">
+      <span class="brand-icon" aria-hidden="true">🛒</span>
+      <span>Campus<span>Cart</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <button class="cart-nav" id="openCart">Cart <span id="cartCount">0</span></button>
+    </nav>
+  </header>
 
-            <form id="searchForm" class="search-row">
-                <label class="sr-only" for="searchInput">Search term</label>
-                <input
-                    id="searchInput"
-                    type="search"
-                    placeholder="Search term input"
-                    autocomplete="off"
-                    required
-                >
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">MADE FOR CAMPUS LIFE</p>
+        <h1>Student essentials<br><span>in one cart.</span></h1>
+        <p>School supplies, project materials, tech accessories, and everyday campus essentials in one convenient place.</p>
+        <a class="primary-btn" href="#shop">Explore products <span>→</span></a>
+        <p class="hero-note">Sample products and prices for an e-commerce class project.</p>
+      </div>
+      <div class="hero-art" aria-label="CampusCart shopping illustration">
+        <div class="art-circle"></div><div class="art-card"><span>🎓</span><strong>READY FOR<br>CLASS?</strong><small>CampusCart essentials</small></div>
+        <div class="floating-tag">STUDENT<br>FRIENDLY</div>
+      </div>
+    </section>
 
-                <label class="sr-only" for="mediaType">Media type</label>
-                <select id="mediaType">
-                    <option value="photos">Photos</option>
-                    <option value="videos">Videos</option>
-                </select>
+    <section class="benefits" aria-label="Shopping benefits">
+      <div><span>📚</span><section><strong>Student essentials</strong><small>Useful everyday items</small></section></div>
+      <div><span>📍</span><section><strong>Campus pickup</strong><small>Free sample pickup option</small></section></div>
+      <div><span>🚚</span><section><strong>Delivery option</strong><small>Sample fee: ₱60</small></section></div>
+    </section>
 
-                <button type="submit" class="primary-btn">Search</button>
-            </form>
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE CAMPUS CART</p><h2>Shop essentials</h2><p>Pick what you need for class, projects, and exam week.</p></div>
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search products..." aria-label="Search products"></label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All products</button>
+        <button class="filter" data-category="School Supplies">School supplies</button>
+        <button class="filter" data-category="Projects">Project materials</button>
+        <button class="filter" data-category="Tech">Tech accessories</button>
+        <button class="filter" data-category="Apparel">Apparel</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
 
-            <div class="challenge-row" aria-label="Pixabay challenges">
-                <button type="button" class="challenge-btn" data-challenge="rocketLaunch">
-                    Rocket Launch
-                </button>
-                <button type="button" class="challenge-btn" data-challenge="basketball">
-                    Basketball
-                </button>
-                <button type="button" class="challenge-btn" data-challenge="forest">
-                    Forest
-                </button>
-                <button type="button" class="challenge-btn" data-challenge="roadForest">
-                    Road Forest
-                </button>
-            </div>
+    <section class="about-section" id="about">
+      <div class="about-mark">CC</div>
+      <div><p class="eyebrow">ABOUT CAMPUSCART</p><h2>Shopping made simpler for student life.</h2>
+      <p>CampusCart is a student-centered e-commerce concept that brings school supplies, project materials, technology accessories, and school apparel together in one platform.</p>
+      <p>Our model focuses on convenient online browsing, affordable sample prices, customer support, and campus pickup or delivery options.</p></div>
+    </section>
 
-            <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section class="contact-section" id="contact">
+      <div><p class="eyebrow">NEED HELP?</p><h2>Questions about this project?</h2><p>Send a message to the CampusCart project team. This demo does not collect or store submitted information.</p></div>
+      <a class="secondary-btn" href="mailto:campuscart@example.com?subject=CampusCart%20Project%20Inquiry">Contact the team ↗</a>
+    </section>
+  </main>
 
-            <section>
-                <h2 class="results-title">Results</h2>
-                <div id="results" class="results"></div>
-            </section>
-        </section>
-    </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-icon">🛒</span><span>Campus<span>Cart</span></span></a><p>© 2026 CampusCart · E-commerce class project demonstration</p><a href="#home">Back to top ↑</a></footer>
 
-    <script type="module" src="script.js"></script>
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Shopping cart</h2></div><button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty-cart">Your cart is empty. Add something useful for campus life!</p></div>
+    <div class="cart-bottom">
+      <label class="delivery-choice">Fulfillment option
+        <select id="deliveryMethod"><option value="pickup">Campus pickup — Free</option><option value="delivery">Delivery — ₱60 sample fee</option></select>
+      </label>
+      <div class="total-row"><span>Subtotal</span><strong id="subtotal">₱0.00</strong></div>
+      <div class="total-row"><span>Delivery fee</span><strong id="deliveryFee">₱0.00</strong></div>
+      <div class="total-row grand-total"><span>Total</span><strong id="grandTotal">₱0.00</strong></div>
+      <button class="primary-btn checkout-btn" id="checkoutBtn">Review demo request</button>
+      <p class="cart-disclaimer">Demo only. No payment is collected and no order will be fulfilled.</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="confirmationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card"><button class="icon-btn modal-close" id="closeModal" aria-label="Close">✕</button><div class="success-icon">✓</div>
+      <p class="eyebrow">DEMO COMPLETE</p><h2 id="modalTitle">Your sample request is ready!</h2>
+      <p id="confirmationText">This is only a website demonstration. No order was sent, no payment was made, and no products will be delivered.</p>
+      <button class="primary-btn" id="doneBtn">Continue browsing</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
